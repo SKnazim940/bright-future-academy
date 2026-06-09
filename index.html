@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Future Academy</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a202c;background:#fff;font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:100}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#1a3a6b}
+.logo-icon{width:36px;height:36px;background:#1a3a6b;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:18px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:14px;color:#4a5568;transition:color .2s}
+.nav-links a:hover{color:#1a3a6b}
+.nav-cta{background:#1a3a6b;color:#fff;padding:8px 20px;border-radius:6px;font-size:14px;cursor:pointer;border:none;font-family:inherit;transition:background .2s}
+.nav-cta:hover{background:#15306b}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#1a3a6b;border-radius:2px;transition:all .3s}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#f0f4ff 0%,#e8f0fe 100%);padding:80px 0 72px;border-bottom:1px solid #e2e8f0}
+.hero-content{max-width:640px}
+.hero-badge{display:inline-block;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;margin-bottom:20px;letter-spacing:.3px}
+.hero h1{font-size:38px;font-weight:700;line-height:1.2;color:#1a202c;margin-bottom:18px}
+.hero h1 span{color:#1a3a6b}
+.hero p{font-size:16px;color:#4a5568;margin-bottom:32px;line-height:1.7;max-width:520px}
+.btn-primary{background:#1a3a6b;color:#fff;padding:12px 28px;border-radius:7px;font-size:15px;font-weight:500;cursor:pointer;border:none;font-family:inherit;display:inline-block;transition:background .2s}
+.btn-primary:hover{background:#15306b}
+
+/* SECTIONS */
+section{padding:64px 0}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-size:28px;font-weight:700;color:#1a202c;margin-bottom:10px}
+.section-header p{font-size:15px;color:#718096;max-width:520px;margin:0 auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-text h2{font-size:26px;font-weight:700;color:#1a202c;margin-bottom:16px}
+.about-text p{color:#4a5568;line-height:1.8;margin-bottom:16px}
+.about-cards{display:flex;flex-direction:column;gap:16px}
+.about-card{background:#f7f9ff;border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+.about-card h4{font-size:13px;font-weight:700;color:#1a3a6b;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.about-card p{font-size:14px;color:#4a5568;line-height:1.6}
+
+/* COURSES */
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.course-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:28px 24px;transition:box-shadow .2s,border-color .2s}
+.course-card:hover{box-shadow:0 4px 16px rgba(26,58,107,.1);border-color:#c7d8f5}
+.course-icon{width:48px;height:48px;background:#dbeafe;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.course-icon i{color:#1a3a6b;font-size:22px}
+.course-card h3{font-size:16px;font-weight:600;color:#1a202c;margin-bottom:8px}
+.course-card p{font-size:14px;color:#718096;line-height:1.6;margin-bottom:20px}
+.btn-outline{border:1px solid #1a3a6b;color:#1a3a6b;background:transparent;padding:7px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-outline:hover{background:#1a3a6b;color:#fff}
+
+/* WHY */
+.why-section{background:#f7f9ff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.why-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;text-align:center}
+.why-item-icon{width:52px;height:52px;background:#dbeafe;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.why-item-icon i{color:#1a3a6b;font-size:22px}
+.why-item h3{font-size:15px;font-weight:600;color:#1a202c;margin-bottom:6px}
+.why-item p{font-size:13px;color:#718096;line-height:1.5}
+
+/* STATS */
+.stats-section{background:#1a3a6b;padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:32px;text-align:center}
+.stat-item h3{font-size:36px;font-weight:700;color:#fff;margin-bottom:6px}
+.stat-item p{font-size:14px;color:#93c5fd;letter-spacing:.3px}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.testimonial-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:28px}
+.testimonial-card p{font-size:14px;color:#4a5568;line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#fff;flex-shrink:0}
+.avatar.a1{background:#1a3a6b}
+.avatar.a2{background:#2563eb}
+.avatar.a3{background:#1e40af}
+.author-info p:first-child{font-size:14px;font-weight:600;color:#1a202c}
+.author-info p:last-child{font-size:12px;color:#718096}
+.stars{color:#f59e0b;font-size:15px;margin-bottom:12px}
+
+/* CONTACT */
+.contact-section{background:#f7f9ff;border-top:1px solid #e2e8f0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h3{font-size:20px;font-weight:600;color:#1a202c;margin-bottom:16px}
+.contact-info p{color:#4a5568;font-size:14px;line-height:1.7;margin-bottom:24px}
+.contact-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.contact-detail-icon{width:36px;height:36px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-detail-icon i{color:#1a3a6b;font-size:16px}
+.contact-detail-text p:first-child{font-size:13px;font-weight:600;color:#1a202c}
+.contact-detail-text p:last-child{font-size:13px;color:#718096}
+.contact-form{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:#374151;margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:9px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:14px;font-family:inherit;color:#1a202c;background:#fff;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:#1a3a6b;box-shadow:0 0 0 3px rgba(26,58,107,.08)}
+.form-group textarea{resize:vertical;min-height:100px}
+.submit-btn{width:100%;background:#1a3a6b;color:#fff;padding:11px;border-radius:7px;font-size:15px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:background .2s}
+.submit-btn:hover{background:#15306b}
+
+/* FOOTER */
+footer{background:#1a202c;color:#e2e8f0;padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand .logo{color:#fff}
+.footer-brand .logo-icon{background:#2563eb}
+.footer-brand p{font-size:13px;color:#9ca3af;line-height:1.7;margin-top:12px}
+.footer-col h4{font-size:13px;font-weight:600;color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul li a{font-size:13px;color:#9ca3af;transition:color .2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #2d3748;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-bottom p{font-size:13px;color:#6b7280}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a3a6b;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;opacity:0;transform:translateY(10px);transition:all .3s;z-index:999;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none;flex-direction:column;gap:0;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:8px 0}
+  .nav-links.open{display:flex}
+  .nav-links li a{display:block;padding:10px 24px;font-size:15px}
+  .hamburger{display:flex}
+  .hero h1{font-size:28px}
+  .form-row{grid-template-columns:1fr}
+  .nav-cta{display:none}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 48px}
+  .stat-item h3{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-icon"><i class="ti ti-school"></i></div>
+        Bright Future Academy
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="scrollTo('#contact')">Enroll Now</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="ti ti-certificate" style="font-size:12px;vertical-align:-1px;margin-right:4px"></i> Accredited Training Institute</span>
+      <h1>Empowering Students Through <span>Quality Education</span></h1>
+      <p>Bright Future Academy offers industry-aligned programmes designed to prepare students for real-world careers. Learn from experienced professionals in a structured, supportive environment.</p>
+      <button class="btn-primary" onclick="scrollTo('#courses')">Explore Our Courses</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>About Bright Future Academy</h2>
+        <p>Founded in 2014, Bright Future Academy is a professional training institute committed to delivering high-quality education in technology and computing. Over the past decade, we have helped thousands of students build skills that matter in today's job market.</p>
+        <p>Our faculty includes working professionals with years of hands-on industry experience. We believe in a practical approach to learning — every course combines theory with real projects and guided exercises.</p>
+        <p>Whether you are a student beginning your career, a professional looking to upskill, or someone switching fields, we have a programme that fits your goals.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <h4>Our Mission</h4>
+          <p>To provide accessible, practical, and industry-relevant education that equips students with the skills they need to succeed in the modern workforce.</p>
+        </div>
+        <div class="about-card">
+          <h4>Our Vision</h4>
+          <p>To be a leading centre of professional education recognised for academic excellence, student outcomes, and a commitment to lifelong learning.</p>
+        </div>
+        <div class="about-card">
+          <h4>Our Values</h4>
+          <p>Integrity, continuous improvement, student-first thinking, and a genuine commitment to the success of every individual who joins our academy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" style="background:#f7f9ff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Courses</h2>
+      <p>Structured programmes taught by experienced instructors with a focus on practical, employable skills.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon"><i class="ti ti-code"></i></div>
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, JavaScript, and modern frameworks to build responsive, professional websites and web applications from scratch.</p>
+        <button class="btn-outline" onclick="scrollTo('#contact')">Learn More</button>
+      </div>
+      <div class="course-card">
+        <div class="course-icon"><i class="ti ti-brand-python"></i></div>
+        <h3>Python Programming</h3>
+        <p>Master Python from fundamentals to advanced topics including data structures, file handling, APIs, and automation scripting.</p>
+        <button class="btn-outline" onclick="scrollTo('#contact')">Learn More</button>
+      </div>
+      <div class="course-card">
+        <div class="course-icon"><i class="ti ti-cpu"></i></div>
+        <h3>Artificial Intelligence</h3>
+        <p>Understand machine learning concepts, build AI models, and explore real-world applications in natural language processing and computer vision.</p>
+        <button class="btn-outline" onclick="scrollTo('#contact')">Learn More</button>
+      </div>
+      <div class="course-card">
+        <div class="course-icon"><i class="ti ti-chart-dots"></i></div>
+        <h3>Data Science</h3>
+        <p>Work with real datasets using Python and statistical tools. Learn data cleaning, visualisation, and predictive modelling techniques.</p>
+        <button class="btn-outline" onclick="scrollTo('#contact')">Learn More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose Us</h2>
+      <p>We are committed to providing an educational experience that is genuinely useful and career-focused.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-item-icon"><i class="ti ti-user-check"></i></div>
+        <h3>Experienced Teachers</h3>
+        <p>Our instructors are industry professionals with years of practical experience in their respective fields.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon"><i class="ti ti-tools"></i></div>
+        <h3>Practical Learning</h3>
+        <p>Every course includes hands-on projects, assignments, and real-world case studies to reinforce concepts.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon"><i class="ti ti-briefcase"></i></div>
+        <h3>Career Guidance</h3>
+        <p>Dedicated support for resume building, interview preparation, and job placement assistance.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-item-icon"><i class="ti ti-certificate"></i></div>
+        <h3>Certification Support</h3>
+        <p>Upon completion, students receive a recognised certificate that demonstrates their skills to employers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>1,000+</h3>
+        <p>Students Trained</p>
+      </div>
+      <div class="stat-item">
+        <h3>20+</h3>
+        <p>Courses Available</p>
+      </div>
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Expert Trainers</p>
+      </div>
+      <div class="stat-item">
+        <h3>95%</h3>
+        <p>Student Satisfaction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Students Say</h2>
+      <p>Feedback from students who have completed our programmes.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Web Development course was exactly what I needed. The instructor explained everything clearly, and the assignments gave me real practice. I got my first freelance project within two months of finishing."</p>
+        <div class="testimonial-author">
+          <div class="avatar a1">AR</div>
+          <div class="author-info">
+            <p>Ananya Rao</p>
+            <p>Web Development Graduate</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"I completed the Data Science programme while working full time. The schedule was manageable, the material was thorough, and the career support team helped me update my CV and prepare for interviews."</p>
+        <div class="testimonial-author">
+          <div class="avatar a2">SK</div>
+          <div class="author-info">
+            <p>Suresh Kumar</p>
+            <p>Data Science Graduate</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Bright Future Academy gave me a solid foundation in Python and AI. The teachers are approachable and knowledgeable. I would recommend this academy to anyone looking to build a career in technology."</p>
+        <div class="testimonial-author">
+          <div class="avatar a3">PM</div>
+          <div class="author-info">
+            <p>Priya Mehta</p>
+            <p>AI & Python Graduate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get in Touch</h2>
+      <p>Have questions about our courses or admissions? We are happy to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>Reach out to our admissions team for course details, fee information, or to schedule a visit to our campus. We typically respond within one business day.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="ti ti-mail"></i></div>
+          <div class="contact-detail-text">
+            <p>Email</p>
+            <p>admissions@brightfutureacademy.edu</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="ti ti-phone"></i></div>
+          <div class="contact-detail-text">
+            <p>Phone</p>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="ti ti-map-pin"></i></div>
+          <div class="contact-detail-text">
+            <p>Address</p>
+            <p>42 Education Lane, Sector 14, New Delhi – 110001</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="ti ti-clock"></i></div>
+          <div class="contact-detail-text">
+            <p>Office Hours</p>
+            <p>Monday – Saturday, 9:00 AM to 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Rahul">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="rahul@example.com">
+        </div>
+        <div class="form-group">
+          <label for="course">Course of Interest</label>
+          <select id="course">
+            <option value="">Select a course</option>
+            <option>Web Development</option>
+            <option>Python Programming</option>
+            <option>Artificial Intelligence</option>
+            <option>Data Science</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="I would like to know more about the course schedule and fees..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"><i class="ti ti-school"></i></div>
+          Bright Future Academy
+        </div>
+        <p>A professional training institute committed to delivering practical, industry-aligned education in technology and computing since 2014.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#courses">Our Courses</a></li>
+          <li><a href="#contact">Admissions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#courses">Web Development</a></li>
+          <li><a href="#courses">Python Programming</a></li>
+          <li><a href="#courses">Artificial Intelligence</a></li>
+          <li><a href="#courses">Data Science</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bright Future Academy. All rights reserved.</p>
+      <p>New Delhi, India</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Message sent! We'll get back to you within one business day.</div>
+
+<script>
+function scrollTo(id){
+  document.querySelector(id).scrollIntoView({behavior:'smooth'});
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+function handleSubmit(){
+  const fname=document.getElementById('fname').value.trim();
+  const email=document.getElementById('email').value.trim();
+  if(!fname||!email){
+    alert('Please fill in your name and email address.');
+    return;
+  }
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),4000);
+  document.getElementById('fname').value='';
+  document.getElementById('lname').value='';
+  document.getElementById('email').value='';
+  document.getElementById('course').value='';
+  document.getElementById('message').value='';
+}
+</script>
+</body>
+</html>
